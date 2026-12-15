@@ -24,6 +24,9 @@
       "allowed_sender_addresses": ["website@mail.daaimkhan.com"]
     }
   ],
+  "vars": {
+    "SUPABASE_URL": "https://ukttpznieykbnaebmqbx.supabase.co"
+  },
   "observability": {
     "enabled": true
   }
