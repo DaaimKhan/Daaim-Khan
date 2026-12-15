@@ -25,6 +25,7 @@ const escapeHtml = (value) =>
   })[char]);
 
 export async function POST(request) {
+  
   try {
     const body = await request.json();
     const name = clean(body.name, 100);
