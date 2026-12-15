@@ -47,7 +47,17 @@ export async function POST(request) {
     const supabaseKey = env.SUPABASE_SERVICE_ROLE_KEY;
 
     if (!supabaseUrl || !supabaseKey || !env.EMAIL) {
-      return Response.json({ error: "Contact service is not configured." }, { status: 503 });
+      return Response.json(
+        {
+          error: "Contact service is not configured.",
+          missing: {
+            SUPABASE_URL: !supabaseUrl,
+            SUPABASE_SERVICE_ROLE_KEY: !supabaseKey,
+            EMAIL: !env.EMAIL,
+          },
+        },
+        { status: 503 }
+      );
     }
 
     const saved = await fetch(
