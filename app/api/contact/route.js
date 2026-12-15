@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 const ADMIN_EMAIL = "daaimkhan86@gmail.com";
 const SENDER_EMAIL = "website@mail.daaimkhan.com";
