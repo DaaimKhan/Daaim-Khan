@@ -25,7 +25,7 @@ const escapeHtml = (value) =>
   })[char]);
 
 export async function POST(request) {
-  
+
   try {
     const body = await request.json();
     const name = clean(body.name, 100);
@@ -83,8 +83,12 @@ export async function POST(request) {
     );
 
     if (!saved.ok) {
-      console.error("Supabase insert failed:", saved.status, await saved.text());
-      return Response.json({ error: "Unable to save your enquiry. Please try again." }, { status: 500 });
+      const detail = await saved.text();
+      console.error("Supabase insert failed:", saved.status, detail);
+      return Response.json(
+        { error: "Unable to save your enquiry. Please try again.", status: saved.status, detail },
+        { status: 500 }
+      );
     }
 
     const safe = {
