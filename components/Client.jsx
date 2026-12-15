@@ -55,40 +55,61 @@ export function Nav() {
   );
 }
 export function ContactForm() {
-  const go = (e) => {
+  const [status, setStatus] = useState("idle");
+  const [message, setMessage] = useState("");
+
+  const go = async (e) => {
     e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.target));
-    const body = `Name: ${f.name}\nEmail: ${f.email}\nCompany: ${f.company || "-"}\nProject type: ${f.type}\nBudget: ${f.budget || "-"}\n\n${f.brief}`;
-    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Project enquiry – " + f.type)}&body=${encodeURIComponent(body)}`;
+    if (status === "sending") return;
+    setStatus("sending");
+    setMessage("");
+
+    const form = e.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Unable to send your enquiry.");
+      }
+
+      form.reset();
+      setStatus("success");
+      setMessage("Thank you! Your enquiry has been received. I'll get back to you soon.");
+    } catch (error) {
+      setStatus("error");
+      setMessage(error.message || "Something went wrong. Please try again.");
+    }
   };
+
   return (
     <form onSubmit={go} className="form">
-      <input name="name" placeholder="Your name" required autoComplete="name" />
-      <input
-        name="email"
-        type="email"
-        placeholder="Email"
-        required
-        autoComplete="email"
-      />
-      <input name="company" placeholder="Company / business" />
-      <select name="type" aria-label="Project type">
+      <input name="name" placeholder="Your name" required autoComplete="name" maxLength={100} />
+      <input name="email" type="email" placeholder="Email" required autoComplete="email" maxLength={254} />
+      <input name="company" placeholder="Company / business" maxLength={150} />
+      <select name="type" aria-label="Project type" required>
         <option>Business website</option>
         <option>Admin dashboard</option>
         <option>LMS / student portal</option>
         <option>Custom web application</option>
         <option>WordPress / WooCommerce</option>
       </select>
-      <textarea
-        name="brief"
-        rows="4"
-        placeholder="Short project brief"
-        required
-      />
-      <input name="budget" placeholder="Approx. budget (optional)" />
-      <button className="btn p" type="submit">
-        Send enquiry
+      <textarea name="brief" rows="4" placeholder="Short project brief" required maxLength={5000} />
+      <input name="budget" placeholder="Approx. budget (optional)" maxLength={100} />
+      <button className="btn p" type="submit" disabled={status === "sending"}>
+        {status === "sending" ? "Sending..." : "Send enquiry"}
       </button>
+      {message && (
+        <p role="status" aria-live="polite" className={status === "error" ? "form-error" : "form-success"}>
+          {message}
+        </p>
+      )}
     </form>
   );
 }
