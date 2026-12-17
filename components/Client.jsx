@@ -1,59 +1,6 @@
 "use client";
 import { useState } from "react";
-import { SITE } from "../lib/data";
-export function Nav() {
-  const [open, setOpen] = useState(false);
-  const [dark, setDark] = useState(true);
-  const flip = () => {
-    const t =
-      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = t;
-    setDark(t === "dark");
-    try {
-      localStorage.setItem("theme", t);
-    } catch (e) {}
-  };
-  const L = [
-    ["Work", "#work"],
-    ["Services", "#services"],
-    ["Process", "#process"],
-    ["Contact", "#contact"],
-  ];
-  return (
-    <nav className="nav">
-      <div className="w nv">
-        <a href="#top" className="logo">
-          Mohd. Daaim<b>Khan</b>
-        </a>
-        <div className={"links" + (open ? " open" : "")}>
-          {L.map(([a, h]) => (
-            <a key={a} href={h} onClick={() => setOpen(false)}>
-              {a}
-            </a>
-          ))}
-        </div>
-        <div className="nr">
-          <button
-            className="tg"
-            onClick={flip}
-            aria-label="Switch between dark and light theme"
-            suppressHydrationWarning
-          >
-            ◐
-          </button>
-          <button
-            className="tg mb"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label="Toggle menu"
-          >
-            {open ? "✕" : "☰"}
-          </button>
-        </div>
-      </div>
-    </nav>
-  );
-}
+
 export function ContactForm() {
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");

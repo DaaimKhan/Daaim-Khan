@@ -1,7 +1,9 @@
 import "./globals.css";
 import { SITE } from "../lib/data";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
-
+// SEO meta tags
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
@@ -11,21 +13,14 @@ export const metadata = {
   description:
     "Mohd. Daaim Khan is a full stack web developer in Delhi specializing in custom websites, admin dashboards, LMS and student portals using PHP, CodeIgniter, React and WordPress.",
   authors: [{ name: SITE.name }],
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  icons: {
-    icon: "/favicon.png",
-  },
+  icons: { icon: "/favicon.png" },
+  // Social share preview
   openGraph: {
     type: "website",
     url: SITE.url,
@@ -35,33 +30,85 @@ export const metadata = {
       "Custom websites, admin dashboards, LMS and student portals using PHP, CodeIgniter and React.",
     locale: "en_IN",
     images: ["/og-image.png"],
-    // Add images only after confirming the image exists in /public.
   },
   twitter: {
-    card: "summary",
-    images: ["/og-image.png"],
+    card: "summary_large_image",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Mohd. Daaim Khan, Full Stack Web Developer" }],
     title: "Mohd. Daaim Khan | Full Stack Web Developer",
     description:
       "Custom websites, dashboards, LMS and portals from Delhi, India.",
   },
 };
 
-
+// Mobile + browser color
 export const viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#07070c",
 };
 
-const init = `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`;
+// Google structured data (Person + WebSite)
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE.url}/#person`,
+    name: "Mohd. Daaim Khan",
+    url: SITE.url,
+    jobTitle: "Full Stack Web Developer",
+    description:
+      "Mohd. Daaim Khan is a full stack web developer based in Delhi, India.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Delhi",
+      addressCountry: "IN",
+    },
+    sameAs: [
+      "https://www.instagram.com/daaim_khan54/",
+      "https://www.linkedin.com/in/mohd-daaim-khan-86a7b8238/",
+      "https://www.youtube.com/@daaimkhan9387",
+      "https://www.facebook.com/mohddaaimkhan/",
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Mohd. Daaim Khan – Web Developer",
+    url: SITE.url,
+  },
+];
+
+// Set theme before paint
+const themeScript = `
+  try {
+    var saved = localStorage.getItem("theme");
+    var prefersLight = matchMedia("(prefers-color-scheme: light)").matches;
+    document.documentElement.dataset.theme = saved || (prefersLight ? "light" : "dark");
+  } catch (e) {
+    document.documentElement.dataset.theme = "dark";
+  }
+`;
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: init }} />
+        {/* Theme without flicker */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* SEO schema data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schema).replace(/</g, "\\u003c"),
+          }}
+        />
       </head>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip">Skip to main content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
