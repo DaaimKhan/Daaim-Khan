@@ -1,11 +1,11 @@
 import { SITE } from "../lib/data";
+
+// All public page urls
+const PAGES = ["", "/about", "/projects", "/services", "/blog", "/contact"];
+
 export default function sitemap() {
-  return [
-    {
-      url: SITE.url,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  return PAGES.map((path) => ({
+    url: `${SITE.url}${path}`,
+    lastModified: new Date(),
+  }));
 }
