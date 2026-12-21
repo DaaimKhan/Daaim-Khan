@@ -1,0 +1,9 @@
+# Mohd. Daaim Khan
+
+> Full stack web developer in Delhi, India. Builds custom websites, admin dashboards, LMS and student portals with PHP (CodeIgniter, Laravel), React and WordPress.
+
+## Pages
+- [About](https://daaimkhan.com/about): background and tech stack
+- [Projects](https://daaimkhan.com/projects): selected work
+- [Services](https://daaimkhan.com/services): what I build and how projects are delivered
+- [Contact](https://daaimkhan.com/contact): start a project
