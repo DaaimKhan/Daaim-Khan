@@ -22,6 +22,7 @@ create index if not exists blogs_status_created_idx on public.blogs (status, cre
 
 alter table public.blogs enable row level security;
 revoke all on public.blogs from anon, authenticated;
+grant all on table public.blogs to service_role;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('blog-images', 'blog-images', true, 5242880, array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif'])
