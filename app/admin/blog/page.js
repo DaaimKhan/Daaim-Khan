@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AdminGuard from "../../../components/admin/AdminGuard";
@@ -11,7 +11,7 @@ function BlogDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = async () => {
+  const load = useCallback(async () => {
     try {
       const response = await fetch("/api/admin/blogs", { cache: "no-store" });
       const data = await response.json();
@@ -23,9 +23,9 @@ function BlogDashboard() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router]);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [load]);
 
   const logout = async () => {
     await fetch("/api/admin/blog-auth/logout", { method: "POST" });
