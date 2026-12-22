@@ -47,7 +47,7 @@ export default function AboutPage() {
               View my work
             </Link>
             <Link className="btn" href="/contact">
-              Get in touch
+              Get in touch 
             </Link>
           </div>
         </div>
