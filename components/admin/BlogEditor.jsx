@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 export default function BlogEditor({ value, onChange }) {
   const rawId = useId();
   const editorId = "blog-editor-" + rawId.replace(/[^a-zA-Z0-9_-]/g, "");
   const [status, setStatus] = useState("Loading editor...");
+  const valueRef = useRef(value);
+  const onChangeRef = useRef(onChange);
+
+  useEffect(() => { onChangeRef.current = onChange; }, [onChange]);
 
   useEffect(() => {
     let active = true;
@@ -62,10 +66,10 @@ export default function BlogEditor({ value, onChange }) {
           setup(instance) {
             editor = instance;
             instance.on("init", () => {
-              instance.setContent(value || "");
+              instance.setContent(valueRef.current || "");
               if (active) setStatus("");
             });
-            instance.on("Change KeyUp Undo Redo SetContent", () => onChange(instance.getContent()));
+            instance.on("Change KeyUp Undo Redo SetContent", () => onChangeRef.current(instance.getContent()));
           }
         });
       } catch (error) {
