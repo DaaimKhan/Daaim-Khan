@@ -45,6 +45,18 @@ export default function BlogEditor({ value, onChange }) {
           statusbar: true,
           resize: true,
           paste_data_images: false,
+          automatic_uploads: true,
+          images_file_types: "jpg,jpeg,png,webp,gif,avif",
+          images_upload_handler: async (blobInfo, progress) => {
+            const form = new FormData();
+            form.append("file", blobInfo.blob(), blobInfo.filename());
+            progress(10);
+            const response = await fetch("/api/admin/blogs/upload", { method: "POST", body: form });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "Inline image upload failed.");
+            progress(100);
+            return result.url;
+          },
           convert_urls: false,
           content_style: "body{font-family:Arial,sans-serif;font-size:16px;line-height:1.75;color:#252535;padding:12px}h1,h2,h3{line-height:1.25}img{max-width:100%;height:auto}",
           setup(instance) {
@@ -72,7 +84,7 @@ export default function BlogEditor({ value, onChange }) {
 
   return (
     <div className="blog-editor-wrap">
-      <textarea id={editorId} defaultValue={value || ""} />
+      <textarea id={editorId} defaultValue={value || ""} onChange={(event) => onChange(event.target.value)} />
       {status && <p className="blog-editor-status">{status}</p>}
     </div>
   );
