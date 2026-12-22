@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import AdminGuard from "../../../../../components/admin/AdminGuard";
 import BlogForm from "../../../../../components/admin/BlogForm";
 
 function EditBlogContent() {
   const params = useParams();
-  const router = useRouter();
   const [blog, setBlog] = useState(null);
   const [error, setError] = useState("");
 
