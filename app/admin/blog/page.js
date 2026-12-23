@@ -20,44 +20,24 @@ export default function AdminBlogPage() {
       cache: "no-store"
     });
     const result = await response.json();
+
+    if (response.status === 401 || response.status === 403) {
+      await supabase.auth.signOut();
+      throw new Error(result.error);
+    }
+
+    setUser(session.user);
     if (!response.ok) throw new Error(result.error);
     setBlogs(result.data || []);
   };
 
   useEffect(() => {
-    let active = true;
-
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!active) return;
-      if (data.session) {
-        setUser(data.session.user);
-        try {
-          await loadBlogs(data.session);
-        } catch (err) {
-          setError(err.message);
-        }
-      }
-      setLoading(false);
-    });
-
-    const { data: listener } = supabase.auth.onAuthStateChange(async (_, session) => {
-      if (!active) return;
-      setUser(session?.user || null);
-      if (session) {
-        try {
-          await loadBlogs(session);
-        } catch (err) {
-          setError(err.message);
-        }
-      } else {
-        setBlogs([]);
-      }
-    });
-
-    return () => {
-      active = false;
-      listener.subscription.unsubscribe();
-    };
+    supabase.auth.getSession()
+      .then(async ({ data }) => {
+        if (data.session) await loadBlogs(data.session);
+      })
+      .catch(err => setError(err.message))
+      .finally(() => setLoading(false));
   }, []);
 
   const login = async e => {
@@ -65,52 +45,56 @@ export default function AdminBlogPage() {
     setLoading(true);
     setError("");
 
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      setError(error.message);
-      setLoading(false);
-      return;
-    }
-
-    setUser(data.user);
     try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password
+      });
+      if (error) throw error;
       await loadBlogs(data.session);
+      setPassword("");
     } catch (err) {
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const logout = async () => {
     await supabase.auth.signOut();
     setUser(null);
     setBlogs([]);
+    setPassword("");
+    setError("");
   };
 
   const deleteBlog = async id => {
     if (!window.confirm("Are you sure you want to delete this blog?")) return;
+    setError("");
 
-    const { data: { session } } = await supabase.auth.getSession();
-    const response = await fetch("/api/admin/blogs", {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${session.access_token}`
-      },
-      body: JSON.stringify({ id })
-    });
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        setUser(null);
+        return;
+      }
 
-    const result = await response.json();
-    if (!response.ok) {
-      setError(result.error);
-      return;
+      const response = await fetch("/api/admin/blogs", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({ id })
+      });
+
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+
+      setBlogs(current => current.filter(blog => blog.id !== id));
+    } catch (err) {
+      setError(err.message);
     }
-
-    setBlogs(current => current.filter(blog => blog.id !== id));
   };
 
   if (loading) return <main className="mx-auto max-w-6xl p-8">Loading...</main>;

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const blog = await getBlog(slug);
 
-  if (!blog) return { title: "Blog not found | Mohd. Daaim Khan" };
+  if (!blog) return { title: "Blog not found" };
 
   return {
     title: blog.seo_title || blog.title,
