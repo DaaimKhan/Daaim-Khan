@@ -1,3 +1,6 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css";
+
 :root,
 [data-theme="dark"] {
   --bg: #07070c;
@@ -1015,3 +1018,8 @@ footer {
 .blog-content :is(td, th) { border: 1px solid #8884; padding: 8px; }
 .blog-content blockquote { border-left: 4px solid #10b981; padding-left: 1rem; }
 .blog-content pre { overflow-x: auto; }
+
+.bg-white, .bg-gray-50 { background: transparent; }
+.bg-black { background: #7c3aed; }
+:is(form.bg-white, form.space-y-5) :where(input, textarea, select) { background: transparent; color: inherit; }
+option { color: #000; }

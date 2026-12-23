@@ -12,10 +12,13 @@
   "dependencies": {
     "@opennextjs/cloudflare": "^1.21.0",
     "@supabase/supabase-js": "^2.121.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tinymce/tinymce-react": "^6.3.1",
     "next": "^16.5.1",
+    "postcss": "^8.5.35",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "eslint-config-next": "^16.5.1",
