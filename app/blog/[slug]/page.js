@@ -170,8 +170,10 @@ export default async function BlogDetailPage({ params }) {
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-emerald-500 text-lg font-bold text-white">
                   DK
                 </div>
-                <div className="min-w-0">
-                  <h2 className="font-semibold">Mohd. Daaim Khan</h2>
+                <div className="min-w-0 flex-1">
+                  <h2 className="whitespace-nowrap text-[15px] font-semibold tracking-tight">
+                    Mohd. Daaim Khan
+                  </h2>
                   <p className="mt-1 text-xs text-gray-500">
                     Software Developer
                   </p>
