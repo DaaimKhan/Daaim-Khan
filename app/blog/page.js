@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -10,7 +10,7 @@ const supabase = createClient(
 );
 
 export const metadata = {
-  title: "Blog | Mohd. Daaim Khan",
+  title: "Blog",
   description: "Insights, articles and notes on web development, technology and digital solutions.",
   alternates: { canonical: "https://daaimkhan.com/blog" }
 };

@@ -18,6 +18,7 @@ export default function BlogEditor({ initialData = {}, onSave }) {
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [slugEdited, setSlugEdited] = useState(false);
 
   const makeSlug = value =>
     value.toLowerCase().trim()
@@ -64,7 +65,10 @@ export default function BlogEditor({ initialData = {}, onSave }) {
     e.preventDefault();
     setError("");
 
-    if (!title.trim() || !content.trim()) {
+    const text = content.replace(/<[^>]*>|&nbsp;/g, "").trim();
+    const hasMedia = /<(img|iframe|video|table)\b/i.test(content);
+
+    if (!title.trim() || (!text && !hasMedia)) {
       setError("Title and content are required.");
       return;
     }
@@ -108,7 +112,7 @@ export default function BlogEditor({ initialData = {}, onSave }) {
           value={title}
           onChange={e => {
             setTitle(e.target.value);
-            if (!initialData.id) setSlug(makeSlug(e.target.value));
+            if (!initialData.id && !slugEdited) setSlug(makeSlug(e.target.value));
           }}
           className="w-full rounded-lg border p-3"
           placeholder="Enter blog title"
@@ -120,7 +124,10 @@ export default function BlogEditor({ initialData = {}, onSave }) {
         <input
           required
           value={slug}
-          onChange={e => setSlug(makeSlug(e.target.value))}
+          onChange={e => {
+            setSlugEdited(true);
+            setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-/, ""));
+          }}
           className="w-full rounded-lg border p-3"
           placeholder="blog-url-slug"
         />
@@ -161,7 +168,10 @@ export default function BlogEditor({ initialData = {}, onSave }) {
           type="file"
           accept="image/jpeg,image/png,image/webp,image/gif"
           disabled={uploading}
-          onChange={e => uploadImage(e.target.files?.[0])}
+          onChange={e => {
+            uploadImage(e.target.files?.[0]);
+            e.target.value = "";
+          }}
           className="w-full rounded-lg border p-3"
         />
         {uploading && <p className="mt-2 text-sm">Uploading image...</p>}

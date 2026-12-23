@@ -1,5 +1,5 @@
 "use client";
-
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
@@ -7,6 +7,12 @@ import BlogEditor from "@/components/admin/BlogEditor";
 
 export default function CreateBlogPage() {
   const router = useRouter();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (!data.session) router.replace("/admin/blog");
+    });
+  }, [router]);
 
   const saveBlog = async payload => {
     const { data: { session } } = await supabase.auth.getSession();

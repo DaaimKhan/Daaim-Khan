@@ -10,18 +10,25 @@ async function getClient(request) {
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-    { auth: { persistSession: false, autoRefreshToken: false } }
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { headers: { Authorization: `Bearer ${token}` } }
+    }
   );
 
   const { data: { user }, error } = await supabase.auth.getUser(token);
   if (error || !user) throw new Error("Unauthorized");
 
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  if (!adminEmail || user.email?.toLowerCase() !== adminEmail) throw new Error("Access denied");
+
   return { supabase, user };
 }
 
 function responseError(error) {
-  const message = error?.message || "Request failed";
-  const status = message === "Unauthorized" ? 401 : 400;
+  let message = error?.message || "Request failed";
+  if (error?.code === "23505") message = "This slug is already in use.";
+  const status = message === "Unauthorized" ? 401 : message === "Access denied" ? 403 : 400;
   return NextResponse.json({ error: message }, { status });
 }
 
