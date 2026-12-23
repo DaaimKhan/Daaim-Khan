@@ -90,7 +90,7 @@ export default async function BlogDetailPage({ params }) {
   const relatedBlogs = await getRelatedBlogs(blog);
 
   return (
-    <main className="min-h-screen px-5 pb-20 pt-24">
+    <main className="min-h-screen px-5 pb-20 pt-10">
       <div className="mx-auto max-w-6xl">
 
         <Link
