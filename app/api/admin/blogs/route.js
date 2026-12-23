@@ -17,7 +17,7 @@ async function getClient(request) {
   const { data: { user }, error } = await supabase.auth.getUser(token);
   if (error || !user) throw new Error("Unauthorized");
 
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const adminEmail = "daaimkhan86@gmail.com";
   if (!adminEmail || user.email?.toLowerCase() !== adminEmail) throw new Error("Access denied");
 
   return { supabase, user };
