@@ -69,14 +69,14 @@ export default async function BlogPage() {
         <ul className="bl-list">
           {blogs.map((blog, i) => (
             <li key={blog.id}>
-              <article className={`bl-post${i === 0 ? " bl-first" : ""}${blog.featured_image ? "" : " bl-noimg"}`}>
+              <article className="bl-post">
                 {blog.featured_image && (
                   <div className="bl-media">
                     <Image
                       src={blog.featured_image}
                       alt={blog.title}
                       fill
-                      sizes={i === 0 ? "(max-width: 760px) 92vw, 660px" : "(max-width: 760px) 92vw, 380px"}
+                      sizes="(max-width: 700px) 92vw, (max-width: 980px) 46vw, 390px"
                       loading={i === 0 ? "eager" : "lazy"}
                       fetchPriority={i === 0 ? "high" : "auto"}
                       unoptimized={!isSupabase(blog.featured_image)}
