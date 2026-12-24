@@ -13,13 +13,12 @@ export const metadata = {
   description:
     "Mohd. Daaim Khan is a full stack web developer in Delhi specializing in custom websites, admin dashboards, LMS and student portals using PHP, CodeIgniter, React and WordPress.",
   authors: [{ name: SITE.name }],
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  icons: { icon: "/favicon.png" },
+  icons: { icon: "https://daaimkhan.com/favicon.png" },
   // Social share preview
   openGraph: {
     type: "website",
@@ -73,9 +72,11 @@ const schema = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Mohd. Daaim Khan – Web Developer",
+    "@id": `${SITE.url}/#website`,
+    name: "Mohd. Daaim Khan",
+    alternateName: "Daaim Khan",
     url: SITE.url,
-  },
+  }
 ];
 
 // Set theme before paint
