@@ -5,8 +5,8 @@ import { getBlogs, SITE_URL } from "../../lib/blogs";
 export const revalidate = 300;
 
 const SITE = SITE_URL;
-const TITLE = "Web Development Blog";
-const DESC = "Practical web development articles by Mohd. Daaim Khan: system design, Supabase, PHP, Laravel, React and real fixes from live projects.";
+const TITLE = "Tech Blog";
+const DESC = "Technical articles by Mohd. Daaim Khan on development, databases, system design and real fixes from projects.";
 
 export async function generateMetadata() {
   const [latest] = await getBlogs();
@@ -61,8 +61,9 @@ export default async function BlogPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <header className="bl-head">
-        <h1>Notes on <span className="gt">web development</span></h1>
-        <p>Articles, insights and practical experiences from my development journey.</p>
+        <p className="eyebrow">Blogs</p>
+        <h1>Ideas that <span className="gt">ship</span></h1>
+        <p className="bl-intro">Technical articles on development, databases, system design and the fixes I find along the way.</p>
       </header>
 
       {blogs.length ? (
