@@ -1,49 +1,122 @@
 import Link from "next/link";
-import Demo from "../../components/Demo";
-import { projects } from "../../lib/data";
+import Image from "next/image";
+import { projectGroups } from "../../lib/data";
 
-// Page SEO
 export const metadata = {
-  title: "Projects",
+  title: "Projects & Portfolio | Mohd. Daaim Khan",
   description:
-    "Selected web projects: dashboards, LMS, portals and business websites built with PHP, CodeIgniter, React and WordPress.",
-  alternates: { canonical: "/projects" },
+    "Explore web development projects, business platforms, LMS solutions, admin dashboards and custom web applications built by Mohd. Daaim Khan.",
+  alternates: {
+    canonical: "/projects",
+  },
 };
 
 export default function ProjectsPage() {
   return (
-    <main>
-      <section>
+    <main className="projects-page">
+      <section className="projects-hero">
         <div className="w">
-          <p className="eyebrow">Projects</p>
+          <p className="eyebrow">Portfolio / Selected Work</p>
           <h1>
-            Selected <span className="gt">work</span>
+            Projects built for <span className="gt">real businesses.</span>
           </h1>
           <p className="mut sub">
-            Interactive previews of the kind of systems I build.
+            A collection of digital products, business platforms and
+            custom web applications developed across different industries.
           </p>
+          <div className="projects-count">
+            <span>{projectGroups.length} Companies</span>
+            <span>
+              {projectGroups.reduce(
+                (total, group) => total + group.projects.length,
+                0
+              )}{" "}
+              Projects
+            </span>
+          </div>
+        </div>
+      </section>
 
-          {/* All projects list */}
-          <div className="pg">
-            {projects.map((p) => (
-              <article key={p.id} id={p.id} className="pc">
-                <Demo p={p} />
-                <div className="pi">
-                  <p className="eyebrow">{p.cat}</p>
-                  <h3>{p.n}</h3>
-                  <p className="mut">{p.out}</p>
+      <section className="projects-section">
+        <div className="w">
+          <div className="company-grid">
+            {projectGroups.map((group, index) => (
+              <article className="company-card" key={group.id}>
+                <Link
+                  href={`/projects/${group.slug}`}
+                  className="company-image"
+                  aria-label={`Explore ${group.name} projects`}
+                >
+                  <Image
+                    src={group.image}
+                    alt={`${group.name} project preview`}
+                    fill
+                    priority={index < 2}
+                    sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 50vw"
+                  />
+                  <span className="company-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="company-arrow">↗</span>
+                </Link>
+
+                <div className="company-info">
+                  <p className="eyebrow">{group.category}</p>
+                  <h2>
+                    <Link href={`/projects/${group.slug}`}>
+                      {group.name}
+                    </Link>
+                  </h2>
+                  <p className="mut">{group.description}</p>
+
+                  <div className="company-meta">
+                    <span>
+                      {group.projects.length}{" "}
+                      {group.projects.length === 1 ? "Project" : "Projects"}
+                    </span>
+                    <a
+                      href={group.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Website ↗
+                    </a>
+                  </div>
+
                   <div className="chips">
-                    {p.stack.map((s) => (
-                      <span key={s}>{s}</span>
+                    {group.technologies.map((tech) => (
+                      <span key={tech}>{tech}</span>
                     ))}
                   </div>
-                  <Link className="lnk" href="/contact">
-                    Discuss a similar system →
+
+                  <Link
+                    href={`/projects/${group.slug}`}
+                    className="company-link"
+                  >
+                    Explore Projects <span>→</span>
                   </Link>
                 </div>
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="projects-contact">
+        <div className="w projects-contact-inner">
+          <div>
+            <p className="eyebrow">Have a similar requirement?</p>
+            <h2>
+              Let's build something <span className="gt">valuable.</span>
+            </h2>
+            <p className="mut">
+              Have a business idea or need a custom web application?
+              Let's discuss your project.
+            </p>
+          </div>
+          <Link href="/contact" className="btn p">
+            Discuss Your Project →
+          </Link>
         </div>
       </section>
     </main>
