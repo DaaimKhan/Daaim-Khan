@@ -2,6 +2,7 @@ import "./globals.css";
 import { SITE } from "../lib/data";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import InlineScript from "../components/InlineScript";
 
 // SEO meta tags
 export const metadata = {
@@ -95,8 +96,9 @@ export default function RootLayout({ children }) {
     <html lang="en-IN" suppressHydrationWarning>
       <head>
         {/* Theme without flicker */}
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        {/* SEO schema data */}
+        <InlineScript html={themeScript} />
+
+        {/* SEO schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

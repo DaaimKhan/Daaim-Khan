@@ -3,11 +3,14 @@ import { ContactForm } from "../components/Client";
 import {
   SITE,
   projects,
+  projectGroups,
   services,
   stack,
-  process as steps, // renamed, avoids Node's "process"
+  process as steps,
   principles,
 } from "../lib/data";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -39,42 +42,69 @@ export default function Home() {
           <Demo p={projects[1]} priority />
         </div>
       </section>
-
+      
       {/* Projects section */}
       <section id="work">
         <div className="w">
           <p className="eyebrow">Selected work</p>
           <h2>
-            Live product previews, <span className="gt">not screenshots</span>
+            Companies I've worked with, <span className="gt">projects I've built</span>
           </h2>
           <p className="mut sub">
-            Each card is an interactive simulation of the real project type —
-            pause it, zoom in, and see the flow.
+            Explore real-world websites, platforms and business applications
+            developed across different industries.
           </p>
 
-          <div className="pg">
-            {projects.map((p) => (
-              <article key={p.id} id={p.id} className="pc">
-                <Demo p={p} />
-                <div className="pi">
-                  <p className="eyebrow">{p.cat}</p>
-                  <h3>{p.n}</h3>
-                  <p className="mut">{p.out}</p>
-                  <div className="chips">
-                    {p.stack.map((s) => (
-                      <span key={s}>{s}</span>
-                    ))}
+          <div className="company-grid">
+            {projectGroups.map((group, index) => (
+              <article className="company-card" key={group.slug}>
+                <Link
+                  href={`/projects/${group.slug}`}
+                  className="company-image"
+                >
+                  <Image
+                    src={group.image}
+                    alt={`${group.name} projects`}
+                    fill
+                    sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 580px"
+                    priority={index < 2}
+                  />
+                  <span className="company-number">
+                    0{index + 1}
+                  </span>
+                  <span className="company-arrow">↗</span>
+                </Link>
+
+                <div className="company-info">
+                  <p className="eyebrow">{group.category}</p>
+                  <h2>
+                    <Link href={`/projects/${group.slug}`}>
+                      {group.name}
+                    </Link>
+                  </h2>
+                  <p className="mut">{group.description}</p>
+
+                  <div className="company-meta">
+                    <span>
+                      {group.projects.length} Projects
+                    </span>
                   </div>
-                  <a className="lnk" href="#contact">
-                    Discuss a similar system →
-                  </a>
+
+                  <Link
+                    href={`/projects/${group.slug}`}
+                    className="company-link"
+                  >
+                    Explore projects <span>→</span>
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
 
           <div className="mid">
-            <a className="btn p" href="#contact">Start a project</a>
+            <Link href="/projects" className="btn p">
+              View all projects →
+            </Link>
           </div>
         </div>
       </section>
@@ -87,13 +117,21 @@ export default function Home() {
             What I <span className="gt">build</span>
           </h2>
           <div className="sg">
-            {services.map(([title, desc, link]) => (
-              <a key={title} href={"#" + link} className="sv">
-                <h3>{title}</h3>
-                <p className="mut">{desc}</p>
-                <span>See related project →</span>
-              </a>
-            ))}
+            {services.map(([title, desc, link]) => {
+              const group = projectGroups.find((g) => g.projectIds.includes(link));
+
+              return (
+                <Link
+                  key={title}
+                  href={group ? `/projects/${group.slug}` : "/projects"}
+                  className="sv"
+                >
+                  <h3>{title}</h3>
+                  <p className="mut">{desc}</p>
+                  <span>See related project →</span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
