@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { projectGroups } from "../../lib/data";
+import ImageZoom from "./ImageZoom";
 
 export const metadata = {
   title: "Projects & Portfolio | Mohd. Daaim Khan",
@@ -42,10 +43,10 @@ export default function ProjectsPage() {
           <div className="company-grid">
             {projectGroups.map((group, index) => (
               <article className="company-card" key={group.id}>
-                <Link
-                  href={`/projects/${group.slug}`}
+                <ImageZoom
+                  src={group.image}
+                  alt={`${group.name} project preview`}
                   className="company-image"
-                  aria-label={`Explore ${group.name} projects`}
                 >
                   <Image
                     src={group.image}
@@ -58,7 +59,7 @@ export default function ProjectsPage() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="company-arrow">↗</span>
-                </Link>
+                </ImageZoom>
 
                 <div className="company-info">
                   <p className="eyebrow">{group.category}</p>
@@ -74,13 +75,15 @@ export default function ProjectsPage() {
                       {group.projects.length}{" "}
                       {group.projects.length === 1 ? "Project" : "Projects"}
                     </span>
-                    <a
-                      href={group.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Website ↗
-                    </a>
+                    {group.website && (
+                      <a
+                        href={group.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live Website ↗
+                      </a>
+                    )}
                   </div>
 
                   <div className="chips">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { projectGroups } from "../../../lib/data";
+import ImageZoom from "../ImageZoom";
 
 export const dynamicParams = false;
 
@@ -73,13 +74,15 @@ export default async function ProjectDetailPage({ params }) {
 
               <div className="project-detail-meta">
                 <span>{group.projects.length} Projects</span>
-                <a
-                  href={group.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit Live Website ↗
-                </a>
+                {group.website && (
+                  <a
+                    href={group.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Live Website ↗
+                  </a>
+                )}
               </div>
 
               <div className="chips">
@@ -89,7 +92,11 @@ export default async function ProjectDetailPage({ params }) {
               </div>
             </div>
 
-            <div className="project-detail-cover">
+            <ImageZoom
+              src={group.image}
+              alt={`${group.name} platform`}
+              className="project-detail-cover"
+            >
               <Image
                 src={group.image}
                 alt={`${group.name} platform`}
@@ -97,7 +104,7 @@ export default async function ProjectDetailPage({ params }) {
                 priority
                 sizes="(max-width: 900px) 100vw, 50vw"
               />
-            </div>
+            </ImageZoom>
           </div>
         </div>
       </section>
@@ -116,7 +123,11 @@ export default async function ProjectDetailPage({ params }) {
           <div className="individual-projects">
             {group.projects.map((project, index) => (
               <article className="individual-project" key={project.id}>
-                <div className="individual-project-image">
+                <ImageZoom
+                  src={project.image}
+                  alt={`${project.n} interface screenshot`}
+                  className="individual-project-image"
+                >
                   <Image
                     src={project.image}
                     alt={`${project.n} interface screenshot`}
@@ -124,7 +135,7 @@ export default async function ProjectDetailPage({ params }) {
                     priority={index === 0}
                     sizes="(max-width: 760px) 100vw, 50vw"
                   />
-                </div>
+                </ImageZoom>
 
                 <div className="individual-project-info">
                   <p className="eyebrow">
@@ -140,14 +151,16 @@ export default async function ProjectDetailPage({ params }) {
                     ))}
                   </div>
 
-                  <a
-                    href={`https://${project.u}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="company-link"
-                  >
-                    Explore Live Project <span>↗</span>
-                  </a>
+                  {project.u && (
+                    <a
+                      href={`https://${project.u}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="company-link"
+                    >
+                      Explore Live Project <span>↗</span>
+                    </a>
+                  )}
                 </div>
               </article>
             ))}

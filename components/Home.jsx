@@ -24,7 +24,7 @@ export default function Home() {
               <span className="dot" />
               Open for new projects
             </p>
-            <h1>
+            <h1 style={{ fontSize: "clamp(1.9625rem, 5.3625vw, 4.1625rem)" }}>
               Turning Business Challenges into{" "}
               <span className="gt">Scalable Digital Solutions</span>
             </h1>
@@ -55,7 +55,7 @@ export default function Home() {
             developed across different industries.
           </p>
 
-          <div className="company-grid">
+          <div className="company-grid" style={{ marginTop: 48 }}>
             {projectGroups.map((group, index) => (
               <article className="company-card" key={group.slug}>
                 <Link
