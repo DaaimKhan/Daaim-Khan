@@ -69,7 +69,7 @@ ol {
 }
 
 section {
-  padding: clamp(64px, 9vw, 120px) 0;
+  padding: clamp(32px, 4.5vw, 60px) 0;
 }
 
 .w {
@@ -1093,7 +1093,7 @@ option { color: #000; }
 
 .company-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
 }
 
@@ -1118,7 +1118,7 @@ option { color: #000; }
   position: relative;
   display: block;
   overflow: hidden;
-  background: var(--mk);
+  background: #000;
 }
 
 .company-image {
@@ -1128,12 +1128,7 @@ option { color: #000; }
 .company-image img,
 .project-detail-cover img,
 .individual-project-image img {
-  object-fit: cover;
-  transition: transform .5s ease;
-}
-
-.company-card:hover .company-image img {
-  transform: scale(1.035);
+  object-fit: contain;
 }
 
 .company-number {
@@ -1313,6 +1308,12 @@ option { color: #000; }
   flex-shrink: 0;
 }
 
+@media (max-width: 980px) {
+  .company-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .project-detail-grid {
     grid-template-columns: 1fr;
@@ -1365,3 +1366,22 @@ option { color: #000; }
     transition: none;
   }
 }
+
+/* ===== Image open (lightbox) ===== */
+:where(.zoom-box) { width: 100%; border: 0; font: inherit; color: inherit; cursor: zoom-in; }
+.zoom-box:focus-visible { outline-offset: -3px; }
+
+.zoom-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: rgba(0, 0, 0, .94); cursor: zoom-out; }
+.zoom-dialog[open] { display: grid; place-items: center; }
+.zoom-dialog img { max-width: 94vw; max-height: 90vh; max-height: 90dvh; animation: zoom-in .25s ease; }
+.zoom-close { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .15); color: #fff; font-size: 1.1rem; cursor: pointer; }
+html:has(.zoom-dialog[open]) { overflow: hidden; }
+
+@keyframes zoom-in { from { opacity: 0; transform: scale(.92); } }
+
+/* ===== Company cards: same line for meta, tech and link ===== */
+.company-grid { row-gap: 0; }
+.company-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; margin-bottom: 28px; }
+.company-info { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+.company-info > .chips { align-content: flex-start; }
+.company-info > .company-link { justify-self: start; }
