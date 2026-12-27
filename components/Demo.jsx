@@ -125,7 +125,7 @@ export default function Demo({ p, priority = false }) {
               </aside>
               <main>
                 <div className="m-top">
-                  <h4>{p.nav[s.nav]}</h4>
+                  <div className="m-title">{p.nav[s.nav]}</div>
                   <div className="m-fs">
                     {p.f.map((x, j) => (
                       <span
@@ -182,7 +182,7 @@ export default function Demo({ p, priority = false }) {
                 style={{ transform: `translateY(${-s.nav * 30}px)` }}
               >
                 <div className="m-hero">
-                  <h3>{p.h}</h3>
+                  <div className="m-h">{p.h}</div>
                   <button data-t="open" className="m-btn">
                     {p.cta}
                   </button>
@@ -210,7 +210,7 @@ export default function Demo({ p, priority = false }) {
           )}
           <div className={"m-modal" + (s.modal ? " on" : "")}>
             <div>
-              <h5>{p.rows[s.sel][0]}</h5>
+              <div className="m-h5">{p.rows[s.sel][0]}</div>
               <p>
                 {p.rows[s.sel][1]} · {st(s.sel)}
               </p>
