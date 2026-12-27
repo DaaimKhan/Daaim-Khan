@@ -1385,3 +1385,11 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
 .company-info { display: grid; grid-row: span 6; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
 .company-info > .chips { align-content: flex-start; }
 .company-info > .company-link { justify-self: start; }
+
+/* ===== Demo preview: headings ki jagah normal text ===== */
+.m-top .m-title { font-size: 15px; font-weight: 700; }
+.m-hero .m-h { font-size: 19px; font-weight: 700; max-width: 280px; line-height: 1.2; }
+.m-modal .m-h5 { font-size: 14px; font-weight: 700; }
+
+/* khali URL box chhupao */
+.bf span:empty { visibility: hidden; }

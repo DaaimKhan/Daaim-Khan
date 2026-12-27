@@ -39,7 +39,7 @@ export default function Home() {
               <a className="btn" href="#contact">Start a project</a>
             </div>
           </div>
-          <Demo p={projects[1]} priority />
+          <Demo p={{ ...projects[1], u: "" }} priority />
         </div>
       </section>
       
