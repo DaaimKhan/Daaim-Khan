@@ -73,7 +73,9 @@ export default async function ProjectDetailPage({ params }) {
               </p>
 
               <div className="project-detail-meta">
-                <span>{group.projects.length} Projects</span>
+                <span>
+                  {group.projects.length} {group.projects.length === 1 ? "Project" : "Projects"}
+                </span>
                 {group.website && (
                   <a
                     href={group.website}
