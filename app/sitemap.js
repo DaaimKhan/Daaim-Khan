@@ -14,7 +14,7 @@ export default async function sitemap() {
     ...projectGroups.map((g) => ({ url: `${SITE.url}/projects/${g.slug}` })),
     ...blogs.map((b) => ({
       url: `${SITE.url}/blog/${b.slug}`,
-      lastModified: b.published_at || undefined,
-    })),
+      lastModified: b.updated_at || b.published_at || undefined,
+    }))
   ];
 }
