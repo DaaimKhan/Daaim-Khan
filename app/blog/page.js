@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getBlogs, SITE_URL } from "../../lib/blogs";
 
-export const revalidate = 0;
+export const revalidate = 3600;
 
 const SITE = SITE_URL;
 const TITLE = "Tech Blog";
@@ -78,8 +78,9 @@ export default async function BlogPage() {
                       alt={blog.title}
                       fill
                       sizes="(max-width: 700px) 92vw, (max-width: 980px) 46vw, 390px"
-                      loading={i === 0 ? "eager" : "lazy"}
-                      fetchPriority={i === 0 ? "high" : "auto"}
+                      loading={i < 3 ? "eager" : "lazy"}
+                      fetchPriority={i < 3 ? "high" : "auto"}
+                      quality={60}
                       unoptimized={!isSupabase(blog.featured_image)}
                     />
                   </div>

@@ -7,5 +7,7 @@ module.exports = {
     remotePatterns: [
       { protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" },
     ],
+    minimumCacheTTL: 2678400,
+    qualities: [60, 75],
   },
 };
