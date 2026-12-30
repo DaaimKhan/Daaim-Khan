@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getBlogs, SITE_URL } from "../../lib/blogs";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 const SITE = SITE_URL;
 const TITLE = "Tech Blog";
