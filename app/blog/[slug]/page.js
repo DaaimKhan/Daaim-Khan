@@ -1,12 +1,9 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@supabase/supabase-js";
 
-export const revalidate = 3600;
-
-export function generateStaticParams() {
-  return [];
-}
+export const dynamic = "force-dynamic";
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -14,7 +11,7 @@ const supabase = createClient(
   { auth: { persistSession: false } }
 );
 
-async function getBlog(slug) {
+const getBlog = cache(async function (slug) {
   const { data, error } = await supabase
     .from("blogs")
     .select("*")
@@ -24,7 +21,7 @@ async function getBlog(slug) {
 
   if (error) return null;
   return data;
-}
+});
 
 async function getRelatedBlogs(blog) {
   const baseQuery = () => supabase
@@ -44,13 +41,13 @@ async function getRelatedBlogs(blog) {
   return data || [];
 }
 
-
 function formatDate(date) {
   if (!date) return "";
   return new Date(date).toLocaleDateString("en-IN", {
     day: "numeric",
     month: "long",
-    year: "numeric"
+    year: "numeric",
+    timeZone: "Asia/Kolkata"
   });
 }
 
